@@ -1,0 +1,27 @@
+:root { --ink: #1d2523; --muted: #55615e; --accent: #0f5c4c; --line: #d7dfdc; --panel: #f3f7f5; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: #fff; }
+header { display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding: 14px 24px; border-bottom: 1px solid var(--line); }
+.brand { font-weight: 700; font-size: 1.2rem; color: var(--accent); text-decoration: none; }
+.brand span { color: var(--ink); }
+nav { display: flex; flex-wrap: wrap; gap: 16px; }
+nav a { color: var(--ink); text-decoration: none; }
+nav a:hover, nav a:focus { color: var(--accent); text-decoration: underline; }
+main { max-width: 1100px; margin: 0 auto; padding: 24px 16px 48px; }
+section { margin: 0 0 32px; }
+h1 { font-size: 1.9rem; line-height: 1.25; margin: 8px 0 12px; }
+h2 { font-size: 1.35rem; margin: 0 0 12px; }
+h3 { font-size: 1.05rem; margin: 0 0 8px; }
+.note { color: var(--muted); font-size: 0.95rem; }
+.load-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+button { font: inherit; padding: 8px 14px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+button:disabled { background: #fff; color: var(--muted); border-color: var(--line); cursor: default; }
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+select { font: inherit; padding: 6px; margin-top: 6px; display: block; }
+.ideas { list-style: none; padding: 0; display: grid; gap: 12px; }
+.ideas li { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.ideas p { margin: 6px 0 10px; }
+.panel { background: var(--panel); border-radius: 10px; padding: 18px; }
+#plan-list li { display: flex; gap: 12px; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--line); }
+#plan-list button { background: #fff; color: var(--accent); }
+footer { border-top: 1px solid var(--line); padding: 16px 24px; color: var(--muted); font-size: 0.9rem; }

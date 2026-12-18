@@ -1,0 +1,5 @@
+Bill Second Opinion
+Copyright 2026 the Bill Second Opinion authors
+
+The files in runtime/ and tests/scripted_model.mjs, tests/stub_*.mjs are copied
+unchanged from cognizant-ai-labs/agentic-web (Apache License 2.0).

@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "bill_second_opinion",
+      "front_man": "bill_assistant",
+      "aliases": [
+        "bill_second_opinion",
+        "bill_assistant"
+      ],
+      "url": "bill_second_opinion"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

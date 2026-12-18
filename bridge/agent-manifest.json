@@ -1,0 +1,10 @@
+{
+  "networks": [
+    {
+      "name": "bill_second_opinion"
+    }
+  ],
+  "actions": {
+    "version": 1
+  }
+}

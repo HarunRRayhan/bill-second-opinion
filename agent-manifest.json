@@ -1,0 +1,82 @@
+{
+  "brand": "Bill Second Opinion Assistant",
+  "networks": [
+    {
+      "name": "bill_second_opinion",
+      "front_man": "bill_assistant",
+      "hocon": "./bill_second_opinion.network.json",
+      "description": "Explain what changed in an AWS bill, find rough savings ideas and build a savings plan, with the bill kept in the browser.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Load the sample bill and tell me what changed from October to November.",
+        "Which savings ideas apply to November, and roughly how much could each save?",
+        "Add the gp3 and NAT gateway ideas to my plan, then download the plan.",
+        "Can you buy a Savings Plan in my AWS account for me?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "bill_second_opinion",
+    "front_man": "bill_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f5c4c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "bill_second_opinion",
+        "front_man": "bill_assistant",
+        "aliases": [
+          "bill_second_opinion",
+          "bill_assistant"
+        ],
+        "url": "bill_second_opinion"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_bill_state",
+      "compare_months",
+      "find_savings",
+      "load_sample_bill",
+      "select_month",
+      "add_to_plan",
+      "clear_plan_idea",
+      "export_plan"
+    ]
+  }
+}

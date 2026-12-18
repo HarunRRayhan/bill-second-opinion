@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Bill Second Opinion reads an AWS bill export in your browser, shows what changed and where it might save money, and builds a savings plan with an AI assistant.">
+    <title>Bill Second Opinion · AWS bill check in your browser</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="assistant.css">
+    <script type="module" src="js/app.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">Bill <span>Second Opinion</span></a>
+      <nav aria-label="Main navigation">
+        <a href="#load">Load a bill</a>
+        <a href="#summary">Summary</a>
+        <a href="#savings">Savings ideas</a>
+        <a href="#plan">Your plan</a>
+        <a href="#assistant">Ask the assistant</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="intro-heading">
+        <h1 id="intro-heading">A second opinion on your AWS bill, without sending it anywhere.</h1>
+        <p id="intro-text">Load a bill export. The page reads it in this browser tab, shows what each month cost and what changed,
+          and matches it against a playbook of common savings. The assistant sees only the totals the page shows, never your file.</p>
+        <p id="estimate-note" class="note">Savings are rough ranges from a general playbook, not quotes. Check each idea against your account before you change anything.</p>
+      </section>
+
+      <section id="load" aria-labelledby="load-heading">
+        <h2 id="load-heading">Load a bill</h2>
+        <p id="formats">Reads a Cost and Usage Report (2.0 or legacy) CSV, a Cost Explorer CSV download,
+          or a simple table with Month, Service, UsageType and Cost columns.</p>
+        <div class="load-row">
+          <label for="bill-file">Bill export (CSV)</label>
+          <input id="bill-file" type="file" accept=".csv,text/csv">
+          <button id="load-sample" type="button">Try the sample bill</button>
+          <a id="sample-download" href="sample-bill.csv" download>Download the sample CSV</a>
+        </div>
+        <p id="bill-status" role="status">No bill loaded yet. The made-up sample bill opens first; choose your own CSV export to replace it.</p>
+      </section>
+
+      <section id="summary" aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Summary</h2>
+        <div class="summary-grid">
+          <div>
+            <h3 id="months-heading">Months</h3>
+            <ul id="month-totals" aria-labelledby="months-heading"></ul>
+            <label for="month-select">Month to look at</label>
+            <select id="month-select" disabled></select>
+          </div>
+          <div>
+            <h3 id="services-heading">Largest services this month</h3>
+            <ol id="top-services" aria-labelledby="services-heading"></ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="savings" aria-labelledby="savings-heading">
+        <h2 id="savings-heading">Savings ideas for this month</h2>
+        <ul id="savings-list" class="ideas"></ul>
+      </section>
+
+      <section id="plan" class="panel" aria-labelledby="plan-heading">
+        <h2 id="plan-heading">Your savings plan</h2>
+        <ul id="plan-list"></ul>
+        <p id="plan-total">Your plan is empty. Add ideas from the list.</p>
+        <button id="export-plan" type="button" disabled>Download the plan (Markdown)</button>
+        <p id="export-status" role="status"></p>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Bill Second Opinion</h2>
+        <p>The assistant can load the sample bill, explain what changed between months, find savings ideas, build your plan and download it.</p>
+        <p class="assistant-note">Your messages and the totals this page shows go to the LLM provider you choose in the settings below. Your bill file stays in this browser. You confirm the download before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <p id="footer-text">Bill Second Opinion is an open-source demo for the Open Agentic Web challenge. It is not affiliated with Amazon Web Services.
+        The sample bill is made up.</p>
+    </footer>
+  </body>
+</html>
